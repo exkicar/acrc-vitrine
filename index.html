@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aéroclub Royal de Casablanca — Formation, passion et aviation légère au Maroc</title>
+  <meta name="description" content="L'Aéroclub Royal de Casablanca forme les pilotes de demain : formation PPL, baptêmes de l'air, vols d'initiation et vie de club à l'aérodrome de Tit Mellil, Casablanca.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aéroclub Royal de Casablanca — Prenez de la hauteur">
+  <meta property="og:description" content="Formation, passion, découverte et excellence aéronautique au cœur de Casablanca.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.png?v=1" type="image/png">
+
+  <!-- Typographie -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css?v=7">
+</head>
+<body>
+
+  <!-- ===================== EMBLÈME ACRC (symbole SVG réutilisable) ===================== -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="acrcGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#EBD495"/>
+        <stop offset=".48" stop-color="#C9A24B"/>
+        <stop offset="1" stop-color="#A8842F"/>
+      </linearGradient>
+      <symbol id="acrcEmblem" viewBox="0 0 260 104">
+        <g fill="url(#acrcGold)">
+          <!-- aile droite : trois plumes effilées -->
+          <path d="M153 40 C180 27 212 24 238 30 C213 40 183 45 156 46 Z"/>
+          <path d="M156 52 C181 46 209 46 229 51 C207 59 181 61 158 58 Z"/>
+          <path d="M159 64 C179 60 201 61 215 65 C199 71 179 72 161 69 Z"/>
+          <!-- aile gauche (miroir) -->
+          <path d="M107 40 C80 27 48 24 22 30 C47 40 77 45 104 46 Z"/>
+          <path d="M104 52 C79 46 51 46 31 51 C53 59 79 61 102 58 Z"/>
+          <path d="M101 64 C81 60 59 61 45 65 C61 71 81 72 99 69 Z"/>
+        </g>
+        <!-- couronne royale -->
+        <path d="M117 26 Q119 13 124 19.5 Q128 9 130 16.5 Q132 9 136 19.5 Q141 13 143 26 Z"
+              fill="none" stroke="url(#acrcGold)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M130 2 L133.4 6.5 L130 11 L126.6 6.5 Z" fill="url(#acrcGold)"/>
+        <!-- écusson -->
+        <path d="M112 31 L148 31 L148 66 L130 94 L112 66 Z"
+              fill="rgba(5,11,26,.25)" stroke="url(#acrcGold)" stroke-width="3.4" stroke-linejoin="round"/>
+        <!-- étoile chérifienne -->
+        <path d="M130 41 L133.8 52.2 L146 52.2 L136.2 59.3 L140 70.6 L130 63.6 L120 70.6 L123.8 59.3 L114 52.2 L126.2 52.2 Z"
+              fill="none" stroke="url(#acrcGold)" stroke-width="2.2" stroke-linejoin="miter"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================== LOADER ===================== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__instrument">
+      <img class="loader__logo" src="assets/img/logo-acrc.png?v=1" alt="Aéroclub Royal de Casablanca">
+      <div class="loader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#accueil" class="nav__brand" aria-label="Aéroclub Royal de Casablanca — retour à l'accueil">
+        <img class="nav__emblem" src="assets/img/logo-emblem.png?v=1" alt="Aéroclub Royal de Casablanca">
+        <span class="nav__brand-text">
+          <strong>ACRC</strong>
+          <small>Aéroclub Royal de Casablanca</small>
+        </span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Navigation principale">
+        <a href="#apropos">Le club</a>
+        <a href="#activites">Activités</a>
+        <a href="#formation">Formation PPL</a>
+        <a href="#flotte">Flotte</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#blog">Blog</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn--gold btn--nav">Réserver un vol</a>
+      </nav>
+
+      <button class="nav__burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== 1. HERO ===================== -->
+    <section class="hero" id="accueil">
+      <div class="hero__media">
+        <img src="assets/img/hero-takeoff.jpg" alt="Avion léger de l'aéroclub au décollage sur la piste au coucher du soleil" class="hero__img" id="heroImg" fetchpriority="high">
+        <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-takeoff.jpg" aria-hidden="true">
+          <source src="assets/video/hero-takeoff.mp4" type="video/mp4">
+        </video>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <!-- Nuages parallax -->
+      <div class="clouds" aria-hidden="true">
+        <div class="cloud cloud--1" data-parallax="0.18"></div>
+        <div class="cloud cloud--2" data-parallax="0.32"></div>
+        <div class="cloud cloud--3" data-parallax="0.5"></div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__kicker" data-hero-reveal>
+          <span class="hero__kicker-line"></span>
+          Aérodrome de Tit Mellil · Casablanca
+        </p>
+        <h1 class="hero__title" data-hero-reveal>
+          Prenez de la <em>hauteur</em><br>
+          avec l'Aéroclub Royal<br>
+          de Casablanca
+        </h1>
+        <p class="hero__subtitle" data-hero-reveal>
+          Formation, passion, découverte et excellence aéronautique au cœur de Casablanca.
+        </p>
+        <div class="hero__actions" data-hero-reveal>
+          <a href="#apropos" class="btn btn--ghost">Découvrir le club</a>
+          <a href="#formation" class="btn btn--outline-gold">Découvrir la formation PPL</a>
+          <a href="#contact" class="btn btn--gold">Réserver un vol</a>
+        </div>
+      </div>
+
+      <a href="#apropos" class="hero__scroll" aria-label="Faire défiler vers la section suivante">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">Découvrir</span>
+      </a>
+    </section>
+
+    <!-- ===================== 2. À PROPOS ===================== -->
+    <section class="about section" id="apropos">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__media" data-reveal="left">
+            <figure class="about__figure">
+              <img src="assets/img/about-hangar.jpg" alt="Hangar de l'aéroclub à l'aube, avion léger baigné de lumière dorée" loading="lazy">
+              <figcaption class="about__badge">
+                <span class="about__badge-num">Depuis<br>des décennies</span>
+                <span class="about__badge-label">au service de l'aviation légère marocaine</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="about__body">
+            <p class="section__kicker" data-reveal>Le club</p>
+            <h2 class="section__title" data-reveal>Une maison pour celles et ceux qui regardent <em>le ciel</em></h2>
+            <p class="about__lead" data-reveal>
+              Depuis plusieurs décennies, l'Aéroclub Royal de Casablanca rassemble des passionnés
+              d'aviation autour d'une même ambition&nbsp;: transmettre le plaisir de voler, former
+              les pilotes de demain et faire vivre l'aviation légère au Maroc.
+            </p>
+            <p class="about__text" data-reveal>
+              Ici, l'histoire se transmet de cockpit en cockpit. Les instructeurs partagent bien plus
+              que la technique&nbsp;: une culture de la rigueur, du respect de la machine et de la
+              météo, et cette joie simple de retrouver la piste au lever du jour.
+            </p>
+            <div class="about__values">
+              <article class="value-card" data-reveal data-reveal-delay="0">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c-6-4.6-11-8.7-11-14a6.4 6.4 0 0 1 11-4.4A6.4 6.4 0 0 1 27 13c0 5.3-5 9.4-11 14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <h3>Passion</h3>
+                <p>Le moteur de chaque vol, du premier baptême au lâcher solo.</p>
+              </article>
+              <article class="value-card" data-reveal data-reveal-delay="1">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 4v7c0 6.3-4.2 10.9-10 13C10.2 25.9 6 21.3 6 15V8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15.5l3 3 5.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h3>Sécurité</h3>
+                <p>Une exigence non négociable, au sol comme en l'air.</p>
+              </article>
+              <article class="value-card" data-reveal data-reveal-delay="2">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12l11-5 11 5-11 5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 14.5V21c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-6.5M27 12v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <h3>Formation</h3>
+                <p>Des instructeurs engagés qui forment des pilotes complets.</p>
+              </article>
+              <article class="value-card" data-reveal data-reveal-delay="3">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.2 7 7.8.8-6 5.2 1.8 7.6L16 20.8 9.2 24.6 11 17 5 11.8l7.8-.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <h3>Excellence</h3>
+                <p>Le niveau d'exigence d'un club au standard royal.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMPTEURS ===================== -->
+    <section class="stats" aria-label="Le club en chiffres">
+      <div class="stats__sky" aria-hidden="true"></div>
+      <div class="container stats__grid">
+        <div class="stat" data-reveal>
+          <span class="stat__value"><span class="counter" data-target="70">0</span><sup>+</sup></span>
+          <span class="stat__label">Années de passion</span>
+        </div>
+        <div class="stat" data-reveal data-reveal-delay="1">
+          <span class="stat__value"><span class="counter" data-target="1200">0</span><sup>+</sup></span>
+          <span class="stat__label">Élèves formés</span>
+        </div>
+        <div class="stat" data-reveal data-reveal-delay="2">
+          <span class="stat__value"><span class="counter" data-target="40000">0</span><sup>+</sup></span>
+          <span class="stat__label">Heures de vol</span>
+        </div>
+        <div class="stat" data-reveal data-reveal-delay="3">
+          <span class="stat__value"><span class="counter" data-target="5">0</span></span>
+          <span class="stat__label">Avions dans la flotte</span>
+        </div>
+      </div>
+      <p class="stats__note container">Chiffres indicatifs de démonstration, à ajuster avec les données officielles du club.</p>
+    </section>
+
+    <!-- ===================== 3. ACTIVITÉS ===================== -->
+    <section class="activities section" id="activites">
+      <div class="activities__pin" id="activitiesPin">
+        <div class="activities__sticky">
+        <div class="container">
+          <div class="section__head">
+            <p class="section__kicker" data-reveal>Nos activités</p>
+            <h2 class="section__title" data-reveal>Du premier frisson<br>à la <em>maîtrise</em></h2>
+            <p class="section__lead" data-reveal>
+              Que vous veniez pour un baptême, une vocation ou une vie de club,
+              il existe une place pour vous à bord.
+            </p>
+          </div>
+
+          <div class="activities__grid" id="activitiesTrack">
+          <article class="activity-card" data-reveal data-reveal-delay="0">
+            <div class="activity-card__media">
+              <img src="assets/img/activity-initiation.jpg" alt="Élève pilote aux commandes, guidé par un instructeur en cabine" loading="lazy">
+            </div>
+            <div class="activity-card__body">
+              <span class="activity-card__num">01</span>
+              <h3>Vol d'initiation</h3>
+              <p>Prenez les commandes, accompagné d'un instructeur. Le premier pas vers la licence.</p>
+              <a href="#tarifs" class="link-arrow">En savoir plus<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+
+          <article class="activity-card" data-reveal data-reveal-delay="1">
+            <div class="activity-card__media">
+              <img src="assets/img/activity-ppl.jpg" alt="Jeune pilote au casque concentré vers l'horizon en cockpit" loading="lazy">
+            </div>
+            <div class="activity-card__body">
+              <span class="activity-card__num">02</span>
+              <h3>Formation PPL</h3>
+              <p>La licence de pilote privé, de la théorie au vol solo, encadrée par nos instructeurs.</p>
+              <a href="#formation" class="link-arrow">En savoir plus<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+
+          <article class="activity-card" data-reveal data-reveal-delay="2">
+            <div class="activity-card__media">
+              <img src="assets/img/activity-perf.jpg" alt="Avion léger en virage au-dessus des campagnes marocaines" loading="lazy">
+            </div>
+            <div class="activity-card__body">
+              <span class="activity-card__num">03</span>
+              <h3>Stage de perfectionnement</h3>
+              <p>Navigation, précision, maniabilité : progressez au-delà de la licence.</p>
+              <a href="#tarifs" class="link-arrow">En savoir plus<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+
+          <article class="activity-card" data-reveal data-reveal-delay="3">
+            <div class="activity-card__media">
+              <img src="assets/img/activity-club.jpg" alt="Membres du club en silhouette autour d'un avion au coucher du soleil" loading="lazy">
+            </div>
+            <div class="activity-card__body">
+              <span class="activity-card__num">04</span>
+              <h3>Vie du club</h3>
+              <p>Sorties, rencontres, hangar ouvert : une communauté soudée par le ciel.</p>
+              <a href="#galerie" class="link-arrow">En savoir plus<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+          </div>
+
+          <div class="activities__progress" aria-hidden="true">
+            <div class="activities__progress-rail"><span id="activitiesBar"></span></div>
+            <svg id="activitiesPlane" class="activities__progress-plane" viewBox="0 0 140 48">
+              <g fill="currentColor">
+                <path d="M6 26c0-2.2 5-4 18-4.6l52-2.2c9-.3 17 .4 24 2l24 4.6c4 .9 6 2 6 3.2 0 1.5-3 2.6-9 3l-44 2.4c-14 .8-26 .6-36-.6L14 30.4C8.6 29.6 6 28 6 26.4Z"/>
+                <path d="M62 22.5 96 8c2.6-1.1 4.6-.6 4 1.4l-5.4 13.4Z" opacity=".92"/>
+                <path d="M70 31.5 56 44c-1.8 1.6-4 .8-3.6-1.4l2-11Z" opacity=".92"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. FORMATION PPL ===================== -->
+    <section class="ppl section" id="formation">
+      <div class="ppl__bg" aria-hidden="true">
+        <img src="assets/img/ppl-cloud-cruise.jpg" alt="" loading="lazy" data-parallax-img>
+        <video class="ppl__video" id="pplVideo" muted loop playsinline preload="metadata" poster="assets/img/ppl-cloud-cruise.jpg">
+          <source src="assets/video/ppl-cloud-cruise.mp4" type="video/mp4">
+        </video>
+        <div class="ppl__bg-overlay"></div>
+      </div>
+
+      <!-- Avion qui traverse la section au scroll -->
+      <div class="flyby" aria-hidden="true">
+        <svg class="flyby__plane" viewBox="0 0 140 48">
+          <g fill="currentColor">
+            <path d="M6 26c0-2.2 5-4 18-4.6l52-2.2c9-.3 17 .4 24 2l24 4.6c4 .9 6 2 6 3.2 0 1.5-3 2.6-9 3l-44 2.4c-14 .8-26 .6-36-.6L14 30.4C8.6 29.6 6 28 6 26.4Z"/>
+            <path d="M62 22.5 96 8c2.6-1.1 4.6-.6 4 1.4l-5.4 13.4Z" opacity=".92"/>
+            <path d="M70 31.5 56 44c-1.8 1.6-4 .8-3.6-1.4l2-11Z" opacity=".92"/>
+            <path d="M120 23.5l12-7c2-1.2 3.6-.4 3 1.6l-2.6 8Z" opacity=".85"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container ppl__inner">
+        <div class="section__head section__head--light">
+          <p class="section__kicker" data-reveal>Formation PPL</p>
+          <h2 class="section__title" data-reveal>Devenez <em>pilote privé</em></h2>
+          <p class="section__lead" data-reveal>
+            Le PPL (Private Pilot Licence) vous permet de voler en tant que commandant de bord,
+            partout, avec vos passagers. Une formation complète, accessible à toute personne
+            motivée, dès le plus jeune âge autorisé&nbsp;: théorie, vols en double commande,
+            premier solo, navigation, puis l'examen final.
+          </p>
+        </div>
+
+        <blockquote class="ppl__quote" data-reveal>
+          «&nbsp;Le PPL est bien plus qu'une licence. C'est une aventure humaine, technique et
+          personnelle qui transforme une passion en compétence réelle.&nbsp;»
+        </blockquote>
+
+        <ol class="timeline" id="timeline">
+          <li class="timeline__step" data-reveal data-reveal-delay="0">
+            <span class="timeline__dot"></span>
+            <span class="timeline__num">1</span>
+            <h3>Découverte</h3>
+            <p>Vol d'initiation et rencontre avec les instructeurs.</p>
+          </li>
+          <li class="timeline__step" data-reveal data-reveal-delay="1">
+            <span class="timeline__dot"></span>
+            <span class="timeline__num">2</span>
+            <h3>Formation théorique</h3>
+            <p>Aérodynamique, météo, navigation, réglementation.</p>
+          </li>
+          <li class="timeline__step" data-reveal data-reveal-delay="2">
+            <span class="timeline__dot"></span>
+            <span class="timeline__num">3</span>
+            <h3>Premiers vols</h3>
+            <p>En double commande, vous apprenez les fondamentaux.</p>
+          </li>
+          <li class="timeline__step" data-reveal data-reveal-delay="3">
+            <span class="timeline__dot"></span>
+            <span class="timeline__num">4</span>
+            <h3>Progression</h3>
+            <p>Décollages, tours de piste, gestion des situations.</p>
+          </li>
+          <li class="timeline__step" data-reveal data-reveal-delay="4">
+            <span class="timeline__dot"></span>
+            <span class="timeline__num">5</span>
+            <h3>Premier solo</h3>
+            <p>Le moment que chaque pilote garde en mémoire toute sa vie.</p>
+          </li>
+          <li class="timeline__step" data-reveal data-reveal-delay="5">
+            <span class="timeline__dot"></span>
+            <span class="timeline__num">6</span>
+            <h3>Navigation</h3>
+            <p>Voyages, déroutements, préparation des vols longs.</p>
+          </li>
+          <li class="timeline__step" data-reveal data-reveal-delay="6">
+            <span class="timeline__dot"></span>
+            <span class="timeline__num">7</span>
+            <h3>Examen</h3>
+            <p>Test en vol avec un examinateur. La consécration approche.</p>
+          </li>
+          <li class="timeline__step timeline__step--final" data-reveal data-reveal-delay="7">
+            <span class="timeline__dot"></span>
+            <span class="timeline__num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6-5-2.9-5 2.9 1.2-5.6L4 8.8l5.6-.6Z" fill="currentColor"/></svg></span>
+            <h3>Pilote privé</h3>
+            <p>Vos ailes. Le ciel vous appartient.</p>
+          </li>
+        </ol>
+
+        <div class="ppl__cta" data-reveal>
+          <a href="#contact" class="btn btn--gold btn--lg">Je veux devenir pilote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. FLOTTE ===================== -->
+    <section class="fleet section" id="flotte">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker" data-reveal>Notre flotte</p>
+          <h2 class="section__title" data-reveal>Des machines <em>élégantes</em>,<br>entretenues avec soin</h2>
+          <p class="section__lead" data-reveal>
+            De l'école au voyage, chaque avion du club a son caractère.
+            Flotte présentée à titre d'exemple — visuels d'illustration.
+          </p>
+        </div>
+      </div>
+
+      <!-- Avion traversant l'écran au scroll -->
+      <div class="fleet__flyover" aria-hidden="true">
+        <svg class="fleet__plane" viewBox="0 0 140 48">
+          <g fill="currentColor">
+            <path d="M6 26c0-2.2 5-4 18-4.6l52-2.2c9-.3 17 .4 24 2l24 4.6c4 .9 6 2 6 3.2 0 1.5-3 2.6-9 3l-44 2.4c-14 .8-26 .6-36-.6L14 30.4C8.6 29.6 6 28 6 26.4Z"/>
+            <path d="M62 22.5 96 8c2.6-1.1 4.6-.6 4 1.4l-5.4 13.4Z" opacity=".92"/>
+            <path d="M70 31.5 56 44c-1.8 1.6-4 .8-3.6-1.4l2-11Z" opacity=".92"/>
+            <path d="M120 23.5l12-7c2-1.2 3.6-.4 3 1.6l-2.6 8Z" opacity=".85"/>
+          </g>
+        </svg>
+        <div class="fleet__contrail"></div>
+      </div>
+
+      <div class="container">
+        <div class="fleet__grid">
+          <article class="plane-card" data-reveal data-reveal-delay="0">
+            <div class="plane-card__media"><img src="assets/img/fleet-c150.jpg" alt="Avion-école biplace à aile haute sur le parking de l'aérodrome" loading="lazy"></div>
+            <div class="plane-card__body">
+              <div class="plane-card__top"><h3>Cessna 150</h3><span class="plane-card__tag">École</span></div>
+              <p>Le biplace mythique de l'apprentissage. Simple, honnête, formateur.</p>
+              <ul class="plane-card__specs"><li>2 places</li><li>Formation initiale</li></ul>
+            </div>
+          </article>
+
+          <article class="plane-card" data-reveal data-reveal-delay="1">
+            <div class="plane-card__media"><img src="assets/img/fleet-c152.jpg" alt="Avion-école léger au soleil couchant sur le tarmac" loading="lazy"></div>
+            <div class="plane-card__body">
+              <div class="plane-card__top"><h3>Cessna 152</h3><span class="plane-card__tag">École</span></div>
+              <p>L'évolution du 150, référence mondiale des écoles de pilotage.</p>
+              <ul class="plane-card__specs"><li>2 places</li><li>Formation PPL</li></ul>
+            </div>
+          </article>
+
+          <article class="plane-card" data-reveal data-reveal-delay="2">
+            <div class="plane-card__media"><img src="assets/img/fleet-c172.jpg" alt="Avion quadriplace à aile haute prêt au roulage" loading="lazy"></div>
+            <div class="plane-card__body">
+              <div class="plane-card__top"><h3>Cessna 172</h3><span class="plane-card__tag">Polyvalent</span></div>
+              <p>Le quadriplace le plus produit au monde. Formation et navigation.</p>
+              <ul class="plane-card__specs"><li>4 places</li><li>Navigation</li></ul>
+            </div>
+          </article>
+
+          <article class="plane-card" data-reveal data-reveal-delay="3">
+            <div class="plane-card__media"><img src="assets/img/fleet-c182.jpg" alt="Avion léger quadriplace stationné devant le hangar" loading="lazy"></div>
+            <div class="plane-card__body">
+              <div class="plane-card__top"><h3>Cessna 182</h3><span class="plane-card__tag">Voyage</span></div>
+              <p>Plus de puissance et d'allonge pour les navigations ambitieuses.</p>
+              <ul class="plane-card__specs"><li>4 places</li><li>Voyage</li></ul>
+            </div>
+          </article>
+
+          <article class="plane-card" data-reveal data-reveal-delay="4">
+            <div class="plane-card__media"><img src="assets/img/fleet-mooney.jpg" alt="Avion rapide à aile basse et train rentrant au coucher du soleil" loading="lazy"></div>
+            <div class="plane-card__body">
+              <div class="plane-card__top"><h3>Mooney M-20J</h3><span class="plane-card__tag">Performance</span></div>
+              <p>Aile basse, train rentrant : la vitesse et l'élégance réunies.</p>
+              <ul class="plane-card__specs"><li>4 places</li><li>Perfectionnement</li></ul>
+            </div>
+          </article>
+        </div>
+        <p class="fleet__disclaimer" data-reveal>Avions présentés à titre d'exemple. Caractéristiques et disponibilités à confirmer par le club.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 6. EXPÉRIENCE DE VOL ===================== -->
+    <div class="experience__pin" id="experiencePin">
+    <section class="experience" id="experience">
+      <div class="experience__media" aria-hidden="true">
+        <img src="assets/img/experience-cockpit.jpg?v=2" alt="" loading="lazy" data-parallax-img>
+        <canvas class="experience__canvas" id="experienceCanvas"></canvas>
+        <div class="experience__overlay"></div>
+      </div>
+      <div class="container experience__content">
+        <p class="section__kicker section__kicker--gold" data-reveal>L'expérience de vol</p>
+        <blockquote class="experience__quote" data-reveal>
+          «&nbsp;Voler, ce n'est pas seulement quitter le sol.<br>
+          C'est apprendre à <em>voir le monde autrement</em>, à décider avec calme<br>
+          et à avancer avec précision.&nbsp;»
+        </blockquote>
+        <p class="experience__text" data-reveal>
+          La liberté du ciel se mérite par la rigueur du sol. C'est cet équilibre,
+          entre discipline et émerveillement, que nous transmettons à chaque vol.
+        </p>
+        <a href="#contact" class="btn btn--ghost" data-reveal>Vivre l'expérience</a>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===================== 7. TARIFS ===================== -->
+    <section class="pricing section" id="tarifs">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker" data-reveal>Tarifs</p>
+          <h2 class="section__title" data-reveal>Choisissez votre <em>altitude</em></h2>
+          <p class="section__lead" data-reveal>
+            Formules indicatives — chaque parcours est personnalisé avec notre équipe.
+          </p>
+        </div>
+
+        <div class="pricing__grid">
+          <article class="price-card" data-reveal data-reveal-delay="0">
+            <h3>Vol d'initiation</h3>
+            <p class="price-card__duration">≈ 30 à 45 min, commandes en main</p>
+            <p class="price-card__price">Tarif sur demande</p>
+            <ul>
+              <li>Briefing avant vol</li>
+              <li>Vous pilotez, l'instructeur veille</li>
+              <li>Débriefing personnalisé</li>
+            </ul>
+            <a href="#contact" class="btn btn--outline">Demander les informations</a>
+          </article>
+
+          <article class="price-card price-card--featured" data-reveal data-reveal-delay="1">
+            <span class="price-card__flag">Le programme phare</span>
+            <h3>Formation PPL</h3>
+            <p class="price-card__duration">Parcours complet, à votre rythme</p>
+            <p class="price-card__price">À partir de — sur demande</p>
+            <ul>
+              <li>Théorie + pratique complète</li>
+              <li>Instructeurs dédiés</li>
+              <li>Suivi de progression individuel</li>
+              <li>Préparation à l'examen</li>
+            </ul>
+            <a href="#contact" class="btn btn--gold">Demander les informations</a>
+          </article>
+
+          <article class="price-card" data-reveal data-reveal-delay="2">
+            <h3>Stage de perfectionnement</h3>
+            <p class="price-card__duration">Modules à la carte</p>
+            <p class="price-card__price">Tarif sur demande</p>
+            <ul>
+              <li>Navigation avancée</li>
+              <li>Précision et maniabilité</li>
+              <li>Remise en selle après pause</li>
+            </ul>
+            <a href="#contact" class="btn btn--outline">Demander les informations</a>
+          </article>
+        </div>
+        <p class="pricing__note" data-reveal>Montants non contractuels — section visuelle de démonstration, tarifs officiels à venir.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 8. BLOG ===================== -->
+    <section class="blog section" id="blog">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker" data-reveal>Blog aviation</p>
+          <h2 class="section__title" data-reveal>Histoires de <em>ciel</em></h2>
+          <p class="section__lead" data-reveal>Conseils, coulisses et culture aéronautique par les membres du club.</p>
+        </div>
+
+        <div class="blog__grid">
+          <article class="post-card" data-reveal data-reveal-delay="0">
+            <div class="post-card__media">
+              <img src="assets/img/blog-premier-vol.jpg" alt="Futur pilote marchant vers un avion léger au lever du soleil" loading="lazy">
+              <span class="post-card__cat">Découverte</span>
+            </div>
+            <div class="post-card__body">
+              <h3>Comment se déroule un premier vol d'initiation&nbsp;?</h3>
+              <p>Du briefing au toucher des roues : ce qui vous attend vraiment lors de votre premier vol aux commandes.</p>
+              <a href="#blog" class="link-arrow">Lire l'article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+
+          <article class="post-card" data-reveal data-reveal-delay="1">
+            <div class="post-card__media">
+              <img src="assets/img/blog-ppl.jpg" alt="Casque aviation posé sur une carte de navigation" loading="lazy">
+              <span class="post-card__cat">Formation</span>
+            </div>
+            <div class="post-card__body">
+              <h3>Comprendre les bases de la formation PPL</h3>
+              <p>Théorie, heures de vol, examen : le parcours du pilote privé expliqué simplement.</p>
+              <a href="#blog" class="link-arrow">Lire l'article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+
+          <article class="post-card" data-reveal data-reveal-delay="2">
+            <div class="post-card__media">
+              <img src="assets/img/blog-meteo.jpg" alt="Cumulus imposants au-dessus d'un aérodrome au crépuscule" loading="lazy">
+              <span class="post-card__cat">Sécurité</span>
+            </div>
+            <div class="post-card__body">
+              <h3>Pourquoi la météo est essentielle en aviation légère</h3>
+              <p>Vent, nuages, visibilité : comment les pilotes lisent le ciel avant chaque décision de vol.</p>
+              <a href="#blog" class="link-arrow">Lire l'article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9. GALERIE ===================== -->
+    <section class="gallery section" id="galerie">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker" data-reveal>Galerie</p>
+          <h2 class="section__title" data-reveal>Le club en <em>images</em></h2>
+          <p class="section__lead" data-reveal>Avions, piste, hangar et moments partagés — en attendant vos propres photos.</p>
+        </div>
+
+        <div class="gallery__grid">
+          <button class="gallery__item gallery__item--tall" data-reveal data-reveal-delay="0" data-full="assets/img/gallery-runway.jpg" aria-label="Agrandir : piste au lever du jour">
+            <img src="assets/img/gallery-runway.jpg" alt="Piste de l'aérodrome dans la brume dorée du matin" loading="lazy">
+          </button>
+          <button class="gallery__item" data-reveal data-reveal-delay="1" data-full="assets/img/gallery-wing.jpg" aria-label="Agrandir : aile dans les nuages">
+            <img src="assets/img/gallery-wing.jpg" alt="Aile d'avion léger inclinée entre les nuages" loading="lazy">
+          </button>
+          <button class="gallery__item" data-reveal data-reveal-delay="2" data-full="assets/img/gallery-hangar.jpg" aria-label="Agrandir : hangar du club">
+            <img src="assets/img/gallery-hangar.jpg" alt="Avion dans le hangar baigné de lumière à l'aube" loading="lazy">
+          </button>
+          <button class="gallery__item gallery__item--tall" data-reveal data-reveal-delay="3" data-full="assets/img/gallery-coast.jpg" aria-label="Agrandir : côte vue du ciel">
+            <img src="assets/img/gallery-coast.jpg" alt="Côte atlantique marocaine vue depuis le cockpit" loading="lazy">
+          </button>
+          <button class="gallery__item" data-reveal data-reveal-delay="4" data-full="assets/img/gallery-cockpit.jpg" aria-label="Agrandir : cockpit vers l'horizon">
+            <img src="assets/img/gallery-cockpit.jpg" alt="Cockpit face à l'horizon doré en vol" loading="lazy">
+          </button>
+          <button class="gallery__item" data-reveal data-reveal-delay="5" data-full="assets/img/gallery-club.jpg" aria-label="Agrandir : vie du club au coucher du soleil">
+            <img src="assets/img/gallery-club.jpg" alt="Pilotes en silhouette discutant près d'un avion au crépuscule" loading="lazy">
+          </button>
+          <button class="gallery__item gallery__item--wide" data-reveal data-reveal-delay="6" data-full="assets/img/gallery-fleet-line.jpg" aria-label="Agrandir : la flotte alignée">
+            <img src="assets/img/gallery-fleet-line.jpg" alt="Ligne d'avions légers stationnés à l'heure bleue" loading="lazy">
+          </button>
+          <button class="gallery__item" data-reveal data-reveal-delay="7" data-full="assets/img/gallery-hero.jpg" aria-label="Agrandir : décollage au soleil couchant">
+            <img src="assets/img/gallery-hero.jpg" alt="Avion léger quittant la piste au coucher du soleil" loading="lazy">
+          </button>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d'image" hidden>
+        <button class="lightbox__close" id="lightboxClose" aria-label="Fermer">&times;</button>
+        <img src="" alt="" id="lightboxImg">
+      </div>
+    </section>
+
+    <!-- ===================== 10. CONTACT ===================== -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__kicker" data-reveal>Contact</p>
+          <h2 class="section__title" data-reveal>Embarquement <em>immédiat</em></h2>
+          <p class="section__lead" data-reveal>Une question, un projet de vol, une vocation ? Écrivez-nous.</p>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__info" data-reveal="left">
+            <div class="contact__item">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <div>
+                <h3>Adresse</h3>
+                <p>Aérodrome de Tit Mellil<br>Casablanca, Maroc <em>(adresse exacte à confirmer)</em></p>
+              </div>
+            </div>
+            <div class="contact__item">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3 6.2 2 2 0 0 1 5 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <div>
+                <h3>Téléphone</h3>
+                <p>+212 — à compléter</p>
+              </div>
+            </div>
+            <div class="contact__item">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <div>
+                <h3>Email</h3>
+                <p>contact@acrc.ma <em>(placeholder)</em></p>
+              </div>
+            </div>
+            <div class="contact__map" aria-hidden="true">
+              <div class="contact__map-compass">
+                <svg viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="36" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+                  <circle cx="40" cy="40" r="28" fill="none" stroke="currentColor" stroke-width=".8" opacity=".3"/>
+                  <path d="M40 10 L46 40 L40 70 L34 40 Z" fill="currentColor" opacity=".85"/>
+                  <circle cx="40" cy="40" r="3" fill="currentColor"/>
+                </svg>
+              </div>
+              <p>Carte interactive à intégrer<br>dans la prochaine étape</p>
+            </div>
+          </div>
+
+          <form class="contact__form" id="contactForm" data-reveal="right" novalidate>
+            <div class="form__row">
+              <div class="form__field">
+                <label for="f-nom">Nom</label>
+                <input type="text" id="f-nom" name="nom" placeholder="Votre nom complet" required>
+              </div>
+              <div class="form__field">
+                <label for="f-email">Email</label>
+                <input type="email" id="f-email" name="email" placeholder="vous@exemple.com" required>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="form__field">
+                <label for="f-tel">Téléphone</label>
+                <input type="tel" id="f-tel" name="telephone" placeholder="+212 6 00 00 00 00">
+              </div>
+              <div class="form__field">
+                <label for="f-sujet">Sujet</label>
+                <select id="f-sujet" name="sujet">
+                  <option value="" selected disabled>Choisissez un sujet</option>
+                  <option>Vol d'initiation</option>
+                  <option>Formation PPL</option>
+                  <option>Stage de perfectionnement</option>
+                  <option>Vie du club / adhésion</option>
+                  <option>Autre demande</option>
+                </select>
+              </div>
+            </div>
+            <div class="form__field">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" rows="5" placeholder="Parlez-nous de votre projet de vol…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--gold btn--lg form__submit">
+              Envoyer
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3L3 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form__note" id="formNote">Formulaire de démonstration — l'envoi réel sera activé dans la prochaine étape.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ATTERRISSAGE — CN-TCP (plein écran immersif) ===================== -->
+    <section class="landing" aria-label="Atterrissage du Cessna 152 CN-TCP au coucher du soleil">
+      <div class="landing__media" id="landingMedia" data-video="assets/video/landing-cntcp-v3.mp4">
+        <video id="landingVideo" class="landing__video is-active" muted playsinline preload="auto" poster="assets/img/landing-cntcp.jpg">
+          <source src="assets/video/landing-cntcp-v3.mp4" type="video/mp4">
+        </video>
+        <div class="landing__overlay"></div>
+      </div>
+
+      <div class="landing__content">
+        <div class="container landing__top">
+          <p class="section__kicker section__kicker--gold" data-reveal>Fin de journée à Tit Mellil</p>
+          <h2 class="section__title landing__title" data-reveal>Un dernier <em>arrondi</em><br>avant le hangar</h2>
+        </div>
+
+        <div class="container landing__bottom">
+          <span class="landing__plate">
+            <span class="landing__plate-type">Cessna 152</span>
+            <span class="landing__plate-reg">CN-TCP</span>
+          </span>
+          <p class="landing__caption">Prochaine destination&nbsp;: votre premier vol</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src="assets/img/logo-acrc.png?v=1" alt="Aéroclub Royal de Casablanca">
+        <p>Transmettre le plaisir de voler,<br>former les pilotes de demain.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Pied de page">
+        <h3>Explorer</h3>
+        <a href="#apropos">Le club</a>
+        <a href="#activites">Activités</a>
+        <a href="#formation">Formation PPL</a>
+        <a href="#flotte">Flotte</a>
+      </nav>
+      <nav class="footer__nav" aria-label="Informations">
+        <h3>Informations</h3>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#blog">Blog</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer__cta">
+        <h3>Prêt à décoller&nbsp;?</h3>
+        <a href="#contact" class="btn btn--gold">Réserver un vol</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Aéroclub Royal de Casablanca — Site vitrine de démonstration (étape 1, design &amp; storytelling).</p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/motion.min.js"></script>
+  <script src="js/main.js?v=8"></script>
+  <script src="js/motion-fx.js?v=7"></script>
+</body>
+</html>

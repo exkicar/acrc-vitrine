@@ -1,0 +1,5 @@
+.DS_Store
+*.log
+
+# Visuels sources / intermédiaires (non utilisés par le site final)
+assets/_staging/
