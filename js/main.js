@@ -10,6 +10,21 @@
   var isMobile = window.matchMedia("(max-width: 640px)").matches;
 
   /* ----------------------------------------------------------
+     SOURCES VIDÉO — choix selon l'appareil : sur mobile on charge
+     les versions 640p légères (data-src-mobile) pour la performance.
+     ---------------------------------------------------------- */
+  (function chooseVideoSources() {
+    var srcs = document.querySelectorAll("video source[data-src], video source[data-src-mobile]");
+    for (var i = 0; i < srcs.length; i++) {
+      var s = srcs[i];
+      var url = (isMobile && s.getAttribute("data-src-mobile")) || s.getAttribute("data-src");
+      if (!url) continue; // vidéo mobile-only en desktop → on ne charge rien
+      s.setAttribute("src", url);
+      if (s.parentNode && typeof s.parentNode.load === "function") s.parentNode.load();
+    }
+  })();
+
+  /* ----------------------------------------------------------
      LOADER — horizon artificiel puis révélation du hero
      ---------------------------------------------------------- */
   var loader = document.getElementById("loader");
@@ -41,17 +56,11 @@
     if (prefersReducedMotion) {
       heroVideo.remove(); // image seule si animations réduites
     } else {
-      if (isMobile) {
-        // mobile : pas de téléchargement vidéo, l'image Ken Burns suffit
-        heroVideo.removeAttribute("autoplay");
-        heroVideo.preload = "none";
-      }
       var sourceEl = heroVideo.querySelector("source");
       var dropVideo = function () { if (heroVideo.parentNode) heroVideo.remove(); };
       heroVideo.addEventListener("error", dropVideo);
       if (sourceEl) sourceEl.addEventListener("error", dropVideo);
       heroVideo.addEventListener("canplay", function () {
-        if (window.innerWidth <= 640) return; // jamais en lecture sur mobile
         var p = heroVideo.play();
         if (p && p.then) {
           p.then(function () { heroVideo.classList.add("is-playing"); }).catch(function () {});
@@ -354,11 +363,22 @@
   if (landingMedia && landingVideo) {
     var TRIM_START = 0.1;    // léger trim ; la source est déjà en mouvement dès le départ
     var FADE = 0.9;          // durée du fondu de raccord (s)
-    var videoSrc = landingMedia.getAttribute("data-video");
+    var lSrcEl = landingVideo.querySelector("source");
+    var videoSrc = (lSrcEl && lSrcEl.getAttribute("src")) || landingMedia.getAttribute("data-video");
 
     if (prefersReducedMotion) {
       landingVideo.setAttribute("controls", "");
       landingVideo.classList.add("is-active");
+    } else if (isMobile) {
+      // Mobile : boucle simple (légère, fiable sur iOS) — pas de crossfade double-vidéo
+      landingVideo.loop = true;
+      landingVideo.classList.add("is-active");
+      var startLandingM = function () { var p = landingVideo.play(); if (p && p.catch) p.catch(function () {}); };
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) startLandingM(); else landingVideo.pause(); });
+        }, { threshold: 0.12, rootMargin: "20% 0px 20% 0px" }).observe(landingMedia);
+      } else { startLandingM(); }
     } else {
       // seconde vidéo (clone) pour le crossfade
       var vB = document.createElement("video");
@@ -419,12 +439,34 @@
   }
 
   /* ----------------------------------------------------------
+     VIDÉO EXPÉRIENCE (cockpit) — sur mobile, le scrub canvas (desktop)
+     est remplacé par une lecture vidéo en boucle, sinon l'image reste figée.
+     ---------------------------------------------------------- */
+  var expVideo = document.getElementById("experienceVideo");
+  if (expVideo) {
+    if (!isMobile || prefersReducedMotion) {
+      expVideo.remove(); // desktop : le scrub canvas (motion-fx.js) s'en charge
+    } else {
+      // mobile : autoplay + loop (attributs HTML) ET play() dès que la section approche
+      // de la vue — c'est ce déclenchement au scroll qui démarre réellement la lecture sur iOS.
+      expVideo.classList.add("is-active");
+      var expPlay = function () { var p = expVideo.play(); if (p && p.catch) p.catch(function () {}); };
+      // play-only quand la section approche ; on ne met JAMAIS en pause (sinon ça reste figé sur mobile)
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) expPlay(); });
+        }, { threshold: 0.01, rootMargin: "300px 0px 300px 0px" }).observe(expVideo);
+      } else { expPlay(); }
+    }
+  }
+
+  /* ----------------------------------------------------------
      VIDÉO NUAGES (fond section PPL) — desktop, lecture à l'écran
      ---------------------------------------------------------- */
   var pplVideo = document.getElementById("pplVideo");
   if (pplVideo) {
     var pplImg = document.querySelector(".ppl__bg img");
-    if (prefersReducedMotion || isMobile) {
+    if (prefersReducedMotion) {
       pplVideo.remove(); // l'image parallax suffit
     } else {
       var pplSource = pplVideo.querySelector("source");
@@ -438,7 +480,7 @@
       if ("IntersectionObserver" in window) {
         var pplObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting && window.innerWidth > 640) {
+            if (entry.isIntersecting) {
               var p = pplVideo.play();
               if (p && p.catch) p.catch(function () {});
             } else {

@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 <body>
 
@@ -102,7 +102,7 @@
       <div class="hero__media">
         <img src="assets/img/hero-takeoff.jpg" alt="Avion léger de l'aéroclub au décollage sur la piste au coucher du soleil" class="hero__img" id="heroImg" fetchpriority="high">
         <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-takeoff.jpg" aria-hidden="true">
-          <source src="assets/video/hero-takeoff.mp4" type="video/mp4">
+          <source data-src="assets/video/hero-takeoff.mp4" data-src-mobile="assets/video/hero-takeoff-portrait.mp4" type="video/mp4">
         </video>
         <div class="hero__overlay"></div>
       </div>
@@ -301,7 +301,7 @@
       <div class="ppl__bg" aria-hidden="true">
         <img src="assets/img/ppl-cloud-cruise.jpg" alt="" loading="lazy" data-parallax-img>
         <video class="ppl__video" id="pplVideo" muted loop playsinline preload="metadata" poster="assets/img/ppl-cloud-cruise.jpg">
-          <source src="assets/video/ppl-cloud-cruise.mp4" type="video/mp4">
+          <source data-src="assets/video/ppl-cloud-cruise.mp4" data-src-mobile="assets/video/ppl-cloud-cruise-portrait.mp4" type="video/mp4">
         </video>
         <div class="ppl__bg-overlay"></div>
       </div>
@@ -474,6 +474,9 @@
     <section class="experience" id="experience">
       <div class="experience__media" aria-hidden="true">
         <img src="assets/img/experience-cockpit.jpg?v=2" alt="" loading="lazy" data-parallax-img>
+        <video class="experience__video" id="experienceVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/experience-cockpit.jpg?v=2">
+          <source data-src-mobile="assets/video/experience-cockpit-mobile.mp4" type="video/mp4">
+        </video>
         <canvas class="experience__canvas" id="experienceCanvas"></canvas>
         <div class="experience__overlay"></div>
       </div>
@@ -729,9 +732,9 @@
 
     <!-- ===================== ATTERRISSAGE — CN-TCP (plein écran immersif) ===================== -->
     <section class="landing" aria-label="Atterrissage du Cessna 152 CN-TCP au coucher du soleil">
-      <div class="landing__media" id="landingMedia" data-video="assets/video/landing-cntcp-v3.mp4">
-        <video id="landingVideo" class="landing__video is-active" muted playsinline preload="auto" poster="assets/img/landing-cntcp.jpg">
-          <source src="assets/video/landing-cntcp-v3.mp4" type="video/mp4">
+      <div class="landing__media" id="landingMedia" data-video="assets/video/landing-cntcp-v3.mp4" data-video-mobile="assets/video/landing-cntcp-v3-mobile.mp4">
+        <video id="landingVideo" class="landing__video is-active" muted playsinline preload="metadata" poster="assets/img/landing-cntcp.jpg">
+          <source data-src="assets/video/landing-cntcp-v3.mp4" data-src-mobile="assets/video/landing-cntcp-portrait.mp4" type="video/mp4">
         </video>
         <div class="landing__overlay"></div>
       </div>
@@ -785,7 +788,7 @@
   </footer>
 
   <script src="js/vendor/motion.min.js"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=13"></script>
   <script src="js/motion-fx.js?v=7"></script>
 </body>
 </html>

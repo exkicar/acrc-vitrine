@@ -1314,6 +1314,8 @@ ul, ol { list-style: none; }
   opacity: 0; transition: opacity .8s var(--ease-out);
 }
 .experience__canvas.is-active { opacity: 1; }
+.experience__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s var(--ease-out); }
+.experience__video.is-active { opacity: 1; }
 @media (min-width: 920px) {
   .has-motion .experience__pin { height: 320svh; }
   .has-motion .experience__pin .experience {
